@@ -34,7 +34,8 @@ function EventBus() constructor {
     /// @param {Enum.EVENT_TYPE} _event Identificador del evento a escuchar.
     /// @param {Id.Instance, Struct} _owner Dueño de la suscripción (controla ciclo de vida y contexto self).
     /// @param {Function} _callback Función o método a ejecutar cuando se emita el evento.
-    static subscribe = function(_event, _owner, _callback) {
+    static subscribe = function(_event, _owner, _callback)
+	{
         var _event_key = __get_event_key(_event);
         if (is_undefined(_event_key)) return;
 
@@ -125,7 +126,8 @@ function EventBus() constructor {
     /// @param {Enum.EVENT_TYPE} _event Identificador del evento.
     /// @param {Id.Instance, Struct} _owner Dueño que desea desuscribirse.
     /// @param {Function} [_callback] Función específica a remover. Si se omite (2 args), remueve todas las del dueño.
-    static unsubscribe = function(_event, _owner, _callback = undefined) {
+    static unsubscribe = function(_event, _owner, _callback = undefined)
+	{
         var _event_key = __get_event_key(_event);
         if (is_undefined(_event_key)) return;
 
@@ -145,7 +147,8 @@ function EventBus() constructor {
 
     /// @desc Desuscribe a un oyente de absolutamente todos los eventos registrados.
     /// @param {Id.Instance, Struct} _owner Instancia o struct a limpiar del bus.
-    static unsubscribe_all = function(_owner) {
+    static unsubscribe_all = function(_owner)
+	{
         if (is_undefined(_owner)) return;
 
         var _event_keys = variable_struct_get_names(listeners);
@@ -159,7 +162,8 @@ function EventBus() constructor {
     /// @desc Dispara un evento notificando en O(N) a todos sus oyentes vivos con un struct payload de solo lectura.
     /// @param {Enum.EVENT_TYPE} _event Identificador del evento a disparar.
     /// @param {Struct} [_data] Datos asociados al evento (debe ser un struct; los listeners deben tratarlo como inmutable).
-    static emit = function(_event, _data = {}) {
+    static emit = function(_event, _data = {})
+	{
         var _event_key = __get_event_key(_event);
         if (is_undefined(_event_key)) return;
 
@@ -206,7 +210,8 @@ function EventBus() constructor {
     };
 
     /// @desc Limpia todas las suscripciones del bus de forma segura, incluso si hay emisiones en curso.
-    static clear = function() {
+    static clear = function()
+	{
         var _event_keys = variable_struct_get_names(listeners);
         var _key_count = array_length(_event_keys);
 
@@ -231,7 +236,8 @@ function EventBus() constructor {
     /// @desc Devuelve la cantidad de oyentes activos y vivos para un evento (útil para debug y tests).
     /// @param {Enum.EVENT_TYPE} _event Identificador del evento.
     /// @return {Real}
-    static get_listener_count = function(_event) {
+    static get_listener_count = function(_event)
+	{
         var _event_key = __get_event_key(_event);
         if (is_undefined(_event_key) || !variable_struct_exists(listeners, _event_key)) return 0;
 
@@ -256,7 +262,8 @@ function EventBus() constructor {
     /// @desc Normaliza el identificador del evento a clave string interna.
     /// @param {Enum.EVENT_TYPE, String, Real} _event Identificador del evento.
     /// @return {String, Undefined}
-    static __get_event_key = function(_event) {
+    static __get_event_key = function(_event)
+	{
         if (is_undefined(_event)) {
             show_debug_message("[EventBus] Error: se recibió un '_event' undefined.");
             return undefined;
@@ -267,7 +274,8 @@ function EventBus() constructor {
     /// @desc Valida de forma segura que el valor sea una referencia de instancia activa y no un asset ni ds_*.
     /// @param {Any} _candidate Valor a verificar.
     /// @return {Bool}
-    static __is_valid_instance_ref = function(_candidate) {
+    static __is_valid_instance_ref = function(_candidate)
+	{
         var _is_instance_handle = is_handle(_candidate) && string_starts_with(string(_candidate), "ref instance ");
         var _is_legacy_id = is_real(_candidate) && _candidate >= 100000;
 
@@ -279,7 +287,8 @@ function EventBus() constructor {
     /// @desc Verifica si la instancia o el struct referenciado débilmente siguen vivos.
     /// @param {Struct} _sub Registro de suscripción.
     /// @return {Bool}
-    static __is_sub_alive = function(_sub) {
+    static __is_sub_alive = function(_sub)
+	{
         if (_sub.is_instance) {
             return instance_exists(_sub.owner);
         }
@@ -290,7 +299,8 @@ function EventBus() constructor {
     /// @param {String} _event_key Clave interna del mapa listeners.
     /// @param {Id.Instance, Struct} _owner Dueño a remover.
     /// @param {Function, Undefined} [_target_callback] Índice de función específico o undefined para borrar todas.
-    static __remove_from_key = function(_event_key, _owner, _target_callback = undefined) {
+    static __remove_from_key = function(_event_key, _owner, _target_callback = undefined)
+	{
         if (!variable_struct_exists(listeners, _event_key)) return;
 
         var _channel = listeners[$ _event_key];
@@ -328,7 +338,8 @@ function EventBus() constructor {
 
     /// @desc Compacta el array de suscriptores en una sola pasada O(N) mediante dos punteros y libera el canal si queda vacío.
     /// @param {String} _event_key Clave interna del evento.
-    static __compact_channel = function(_event_key) {
+    static __compact_channel = function(_event_key)
+	{
         if (!variable_struct_exists(listeners, _event_key)) return;
 
         var _channel = listeners[$ _event_key];
