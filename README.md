@@ -28,7 +28,7 @@ El proyecto está organizado por módulos independientes dentro de `/src` para d
 
 ### Fase 0: Arquitectura Base
 - [x] Estructura de repositorio y convenciones de nombrado
-- [ ] Event Bus (`scr_event_bus`) y Máquina de Estados genérica (`scr_fsm_core`)
+- [x] Event Bus (`scr_event_bus`) y Máquina de Estados genérica (`scr_fsm_core`)
 - [ ] Estructura de Base de Datos (`global.db`) y Guardado JSON (`global.save_data`)
 
 ### Fase 1: Prototipo de Combate 2.5D
