@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_game_database",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_game_database",
+  "parent":{
+    "name":"00_Global_Core",
+    "path":"folders/00_Global_Core.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

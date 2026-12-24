@@ -31,6 +31,7 @@
     {"id":{"name":"rm_init","path":"rooms/rm_init/rm_init.yy",},},
     {"id":{"name":"scr_event_bus","path":"scripts/scr_event_bus/scr_event_bus.yy",},},
     {"id":{"name":"scr_fsm_core","path":"scripts/scr_fsm_core/scr_fsm_core.yy",},},
+    {"id":{"name":"scr_game_database","path":"scripts/scr_game_database/scr_game_database.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
